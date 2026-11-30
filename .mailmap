@@ -1,0 +1,7 @@
+# Four commits were made as "Anish Choudhury" and seven as "anishc23", both
+# from the same address. This maps every commit on that address to one name,
+# so `git shortlog` and `git log` show one contributor instead of two.
+#
+# Nothing in the history is rewritten: a mailmap is read at display time.
+
+Anish Choudhury <anishc2301@gmail.com>
