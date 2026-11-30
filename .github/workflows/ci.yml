@@ -63,19 +63,7 @@ jobs:
           cache-dependency-path: frontend/package-lock.json
       - run: npm ci
       - run: npx tsc --noEmit
-      # next/font/google fetches the three typefaces from Google Fonts at
-      # build time, so this step depends on a network service the rest of the
-      # system deliberately does not. That fetch fails intermittently with
-      # "Cannot read properties of null", which is not a fault in this code
-      # and should not redden the badge. Retry before believing it.
-      - name: Build
-        run: |
-          for attempt in 1 2 3; do
-            if npm run build; then
-              exit 0
-            fi
-            echo "::warning::build attempt $attempt failed; retrying"
-            sleep $((attempt * 15))
-          done
-          echo "::error::build failed three times -- this is not the flake"
-          exit 1
+      # The three typefaces live in frontend/src/fonts, so this build needs
+      # no network at all -- which is what the rest of the system already
+      # claims for itself. No retry: a failure here is now a real failure.
+      - run: npm run build

@@ -77,7 +77,10 @@ against the chain. The API is also usable directly through its OpenAPI UI at
 ## Quick start
 
 Prerequisites: **Node 18+**, **Python 3.11–3.13**. No Docker, no database
-server, no internet, no API keys.
+server, no internet, no API keys — the build included. The three typefaces
+are vendored in `frontend/src/fonts` rather than fetched from Google Fonts
+while the app builds, so `npm install` is the last thing here that needs a
+network connection.
 
 > Python 3.14 does not work. The pinned `pydantic-core` builds through PyO3,
 > which refuses anything newer than 3.13, and pip fails deep inside a Rust

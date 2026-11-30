@@ -1,0 +1,15 @@
+These typefaces are vendored here so the application can be built without a
+network connection. They are not part of SecureLock and are not covered by
+SecureLock's MIT licence.
+
+  Eczar              Rosetta Type Foundry        SIL Open Font License 1.1
+  Archivo            Omnibus-Type                SIL Open Font License 1.1
+  Spline Sans Mono   Eben Sorkin, Mirko Velimirovic
+                                                 SIL Open Font License 1.1
+
+Full licence text: https://openfontlicense.org/
+
+The OFL permits redistribution of the font files, bundled with software,
+provided they are not sold on their own and the copyright notice above is
+retained. Only the latin subset is included, matching what the application
+requested when the fonts were fetched from Google Fonts.
