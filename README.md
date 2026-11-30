@@ -4,6 +4,12 @@
 
 > SIH internal hackathon prototype. Runs entirely offline on one laptop.
 
+[![CI](https://github.com/anishc23/sih-qpleak/actions/workflows/ci.yml/badge.svg)](https://github.com/anishc23/sih-qpleak/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-8E3020.svg)](LICENSE)
+![Python](https://img.shields.io/badge/Python-3.11--3.13-2E5C4E.svg)
+![Solidity](https://img.shields.io/badge/Solidity-Hardhat-2E5C4E.svg)
+![Next.js](https://img.shields.io/badge/Next.js-14-2E5C4E.svg)
+
 ---
 
 ## The one-line pitch
@@ -13,6 +19,30 @@
 Most exam-security systems protect the final PDF. But a paper can be compromised
 long before it exists — while individual questions are being written, reviewed,
 shared and assembled. SecureLock secures that whole lifecycle.
+
+---
+
+## What it looks like
+
+Captured from the running stack, not mocked up.
+
+![Landing page: live chain time, the real deployed contract address, and the chain of custody](docs/screenshots/01-landing.png)
+*The landing page reads the chain directly from the browser. Chain time, block height and the deployed `PaperTimeLock` address are live before anyone signs in.*
+
+![Time-lock demonstration: device clock beside blockchain clock, with a clock-attack simulator](docs/screenshots/03-timelock.png)
+*The time-lock demonstration. Two clocks, one of which is authoritative; the attack buttons call the real API, not a mock.*
+
+![Audit trail: hash chain intact across 134 events, with denials recorded inline](docs/screenshots/04-audit.png)
+*The audit trail. Every event is hash-chained to its predecessor, and the integrity check is recomputed from stored fields rather than trusted.*
+
+<details>
+<summary>Two more &mdash; the dashboard and the chain explorer</summary>
+
+![Dashboard](docs/screenshots/02-dashboard.png)
+
+![Blockchain explorer](docs/screenshots/05-blockchain.png)
+
+</details>
 
 ---
 
@@ -36,7 +66,7 @@ Everything below is implemented and verified by automated tests. Nothing is mock
 | Client-clock attack blocked | Working | `e2e_demo.py` step 10 |
 | Graceful degradation when the chain is down — no fake hashes | Working | `TestBlockchainUnavailable` |
 
-**Test totals: 37 contract tests + 44 backend tests + a 60-assertion end-to-end run, all passing.**
+**Test totals: 37 contract tests + 44 backend tests + a 56-check end-to-end run, all passing.**
 
 The web app is built and is the way to see all of this — sixteen routes, live
 against the chain. The API is also usable directly through its OpenAPI UI at
