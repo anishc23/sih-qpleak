@@ -40,6 +40,11 @@ storage/
 # Service output from scripts/start.sh
 .logs/
 
+# Large local archives -- kept out of the history deliberately. A 329 MB
+# Archive.zip once sat untracked in this working tree, one `git add .`
+# away from being permanent.
+*.zip
+
 # Editors / OS
 .vscode/
 .idea/
